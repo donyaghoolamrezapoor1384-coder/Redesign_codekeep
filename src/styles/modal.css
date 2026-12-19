@@ -1,0 +1,496 @@
+/* ==========================================================================
+   Bootcamp details modal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(5, 5, 10, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: modalFade 0.25s ease;
+}
+
+[data-theme='light'] .modal-backdrop {
+  background: rgba(22, 16, 12, 0.45);
+}
+
+.modal-panel {
+  position: relative;
+  width: min(820px, 100%);
+  max-height: calc(100vh - 40px);
+  padding: clamp(22px, 3.2vw, 36px);
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 30px;
+  background: radial-gradient(circle at 100% 0%, var(--camp-soft, rgba(255, 121, 0, 0.16)), transparent 44%),
+    var(--surface);
+  box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  animation: modalIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  scrollbar-width: thin;
+}
+
+[data-theme='light'] .modal-panel {
+  background: radial-gradient(circle at 100% 0%, var(--camp-soft, rgba(255, 121, 0, 0.14)), transparent 44%),
+    #ffffff;
+  box-shadow: 0 44px 90px -34px rgba(40, 25, 10, 0.4);
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--hover-bg);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.modal-close:hover {
+  color: var(--primary);
+  border-color: rgba(255, 121, 0, 0.45);
+  background: var(--primary-weak);
+  transform: rotate(90deg);
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-inline-end: 44px;
+}
+
+.modal-logos {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modal-logos .bootcamp-logo {
+  width: 62px;
+  height: 62px;
+  padding: 13px;
+  border-radius: 19px;
+}
+
+.modal-logos .bootcamp-logo + .bootcamp-logo {
+  margin-inline-start: -10px;
+}
+
+.modal-head__text {
+  min-width: 0;
+}
+
+.modal-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.modal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--camp-accent) 38%, transparent);
+  border-radius: 999px;
+  background: var(--camp-soft, var(--primary-weak));
+  color: color-mix(in srgb, var(--camp-accent) 78%, var(--text));
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.85;
+}
+
+.modal-head h2 {
+  margin: 0 0 2px;
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 820;
+  line-height: 1.6;
+}
+
+.modal-subtitle {
+  margin: 0;
+  color: color-mix(in srgb, var(--camp-accent) 78%, var(--text));
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.modal-tagline {
+  margin: 0 0 16px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 2;
+}
+
+/* Info grid --------------------------------------------------------------- */
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.modal-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--hover-bg);
+}
+
+.modal-info--wide {
+  grid-column: 1 / -1;
+}
+
+.modal-info__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--camp-soft, var(--primary-weak));
+  color: color-mix(in srgb, var(--camp-accent) 82%, var(--text));
+}
+
+.modal-info__text {
+  min-width: 0;
+}
+
+.modal-info__label {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+
+.modal-info__value {
+  display: block;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.85;
+}
+
+.modal-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline-start: 8px;
+  padding-bottom: 1px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--camp-accent) 55%, transparent);
+  color: color-mix(in srgb, var(--camp-accent) 78%, var(--text));
+  font-size: 0.74rem;
+  font-weight: 650;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-map-link:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Pricing ----------------------------------------------------------------- */
+
+.modal-section-title {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card-bg);
+}
+
+.pricing-card--cash {
+  border-color: rgba(255, 121, 0, 0.3);
+  background: linear-gradient(160deg, rgba(255, 121, 0, 0.11), transparent 58%), var(--card-bg);
+}
+
+[data-theme='light'] .pricing-card {
+  box-shadow: 0 16px 34px -30px rgba(50, 30, 10, 0.35);
+}
+
+.pricing-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pricing-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.pricing-card--cash .pricing-card__title svg {
+  color: var(--primary);
+}
+
+.pricing-card__title svg {
+  color: var(--text-soft);
+}
+
+.discount-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.11);
+  color: var(--success);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.85;
+  white-space: nowrap;
+}
+
+.pricing-card__prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.price-original {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 121, 0, 0.7);
+  text-decoration-thickness: 1.5px;
+}
+
+.price-final {
+  color: var(--text);
+  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+  font-weight: 850;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.price-final small {
+  margin-inline-start: 3px;
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.pricing-card__installment {
+  width: fit-content;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--hover-bg);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  line-height: 1.85;
+}
+
+.pricing-card__cta {
+  width: 100%;
+  margin-top: auto;
+  text-decoration: none;
+}
+
+/* Closed notice ----------------------------------------------------------- */
+
+.modal-closed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 20px;
+  background: var(--hover-bg);
+}
+
+.modal-closed__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 121, 0, 0.24);
+  border-radius: 14px;
+  background: var(--primary-weak);
+  color: var(--primary);
+}
+
+.modal-closed__text {
+  flex: 1;
+  min-width: 220px;
+}
+
+.modal-closed__text strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.modal-closed__text p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  line-height: 1.95;
+}
+
+.modal-closed .btn {
+  flex-shrink: 0;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    place-items: end center;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .modal-panel {
+    width: 100%;
+    max-height: 93vh;
+    padding: 22px 16px 24px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    border-radius: 26px 26px 0 0;
+    border-bottom: none;
+    animation: sheetUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .modal-close {
+    top: 12px;
+    inset-inline-end: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-head {
+    gap: 12px;
+    padding-inline-end: 38px;
+  }
+
+  .modal-logos .bootcamp-logo {
+    width: 50px;
+    height: 50px;
+    padding: 10px;
+    border-radius: 15px;
+  }
+
+  .modal-logos .bootcamp-logo + .bootcamp-logo {
+    margin-inline-start: -8px;
+  }
+
+  .modal-head h2 {
+    font-size: 1.08rem;
+  }
+
+  .modal-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .modal-tagline {
+    font-size: 0.84rem;
+  }
+
+  .modal-info-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-info--wide {
+    grid-column: auto;
+  }
+
+  .modal-closed {
+    align-items: flex-start;
+  }
+
+  .modal-closed .btn {
+    width: 100%;
+  }
+}

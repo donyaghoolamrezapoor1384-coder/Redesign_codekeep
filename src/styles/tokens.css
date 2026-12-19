@@ -1,0 +1,80 @@
+/* ==========================================================================
+   CodeKeep design tokens
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  --bg: #09090d;
+  --bg-soft: #0d0d13;
+  --surface: #121219;
+  --surface-2: #19191f;
+  --surface-3: #202028;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text: #f7f5f2;
+  --text-soft: #b7b4c2;
+  --text-muted: #858291;
+  --primary: #ff7900;
+  --primary-soft: #ffa24a;
+  --primary-weak: rgba(255, 121, 0, 0.12);
+  --accent-strong: #ffa24a;
+  --accent-grad: linear-gradient(120deg, #ffb067 0%, #ff7900 55%, #ff9a3d 100%);
+  --purple: #7138c8;
+  --purple-soft: #a688f5;
+  --cyan: #38bdf8;
+  --success: #34d399;
+  --on-primary: #1a0d02;
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015) 60%),
+    #101017;
+  --header-bg: rgba(15, 15, 22, 0.74);
+  --chip-bg: rgba(19, 19, 27, 0.82);
+  --footer-bg: rgba(7, 7, 11, 0.72);
+  --editor-bg: rgba(0, 0, 0, 0.24);
+  --banner-text: #ffffff;
+  --banner-soft: rgba(255, 255, 255, 0.72);
+  --shadow-sm: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 34px 70px -34px rgba(0, 0, 0, 0.75);
+  --glow-primary: rgba(255, 121, 0, 0.5);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --selection-bg: rgba(255, 121, 0, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f5f3ef;
+  --bg-soft: #efede8;
+  --surface: #ffffff;
+  --surface-2: #f2efea;
+  --surface-3: #e9e5df;
+  --border: rgba(22, 18, 32, 0.09);
+  --border-strong: rgba(22, 18, 32, 0.16);
+  --text: #17141e;
+  --text-soft: #4d4859;
+  --text-muted: #7c7688;
+  --primary: #ff7900;
+  --primary-soft: #d95f00;
+  --primary-weak: rgba(255, 121, 0, 0.11);
+  --accent-strong: #c2410c;
+  --accent-grad: linear-gradient(120deg, #e06100 0%, #c2410c 55%, #d95f00 100%);
+  --purple: #7138c8;
+  --purple-soft: #6d3fc4;
+  --cyan: #0ea5e9;
+  --success: #059669;
+  --on-primary: #1a0d02;
+  --hover-bg: rgba(22, 18, 32, 0.05);
+  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55) 60%),
+    #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --chip-bg: rgba(255, 255, 255, 0.94);
+  --footer-bg: #ece8e2;
+  --editor-bg: rgba(22, 18, 32, 0.045);
+  --banner-text: #1a1524;
+  --banner-soft: #4d4859;
+  --shadow-sm: 0 12px 30px -16px rgba(40, 25, 10, 0.25);
+  --shadow-lg: 0 34px 70px -36px rgba(40, 25, 10, 0.3);
+  --glow-primary: rgba(255, 121, 0, 0.38);
+  --grid-line: rgba(22, 18, 32, 0.05);
+  --selection-bg: rgba(255, 121, 0, 0.25);
+  color-scheme: light;
+}
